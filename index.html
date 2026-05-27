@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lycée Mixte 1 de Yamoussoukro</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Arial', sans-serif; background: #f8f9fa; color: #333; }
+
+    nav {
+      background: #003087;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .logo-nav { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+    .logo-svg { width: 55px; height: 55px; }
+    .logo-text { color: white; }
+    .logo-text h2 { font-size: 1em; letter-spacing: 1px; }
+    .logo-text p { font-size: 0.75em; color: #cce0ff; }
+    .nav-links a {
+      color: white; text-decoration: none;
+      padding: 18px 12px; display: inline-block;
+      font-size: 0.85em; letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .nav-links a:hover { background: #f77f00; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(160deg, #001a5e 0%, #003087 50%, #0050c8 100%);
+      color: white;
+      text-align: center;
+      padding: 90px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 60%);
+    }
+    .hero-logo { width: 120px; height: 120px; margin: 0 auto 20px; }
+    .hero .badge {
+      background: linear-gradient(90deg, #009a44, #f77f00);
+      color: white;
+      display: inline-block;
+      padding: 6px 25px;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      font-size: 0.9em;
+      letter-spacing: 1px;
+    }
+    .hero h1 { font-size: 2.5em; margin-bottom: 8px; letter-spacing: 1px; }
+    .hero h1 span { color: #f77f00; }
+    .hero p { font-size: 1.05em; color: #cce0ff; max-width: 600px; margin: 0 auto 35px; }
+    .hero-btns a {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin: 5px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+    .btn-primary { background: #f77f00; color: white; }
+    .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: white;
+      padding: 35px;
+      gap: 50px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    .stat { text-align: center; }
+    .stat h3 { color: #003087; font-size: 2.2em; }
+    .stat p { color: #888; font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* SECTIONS */
+    .section { padding: 60px 20px; max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      color: #003087; font-size: 1.7em;
+      margin-bottom: 35px;
+      padding-left: 18px;
+      border-left: 5px solid #f77f00;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    /* ACTUALITES */
+    .cards { display: flex; flex-wrap: wrap; gap: 20px; }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      flex: 1; min-width: 260px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      border-top: 4px solid #003087;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+    .card .date {
+      background: #f0f4ff;
+      color: #003087;
+      font-size: 0.8em;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .card h3 { color: #003087; margin-bottom: 10px; }
+    .card p { color: #666; font-size: 0.9em; line-height: 1.7; }
+
+    /* PREMIERS DE CLASSE */
+    .palmares { background: linear-gradient(135deg, #001a5e, #003087); padding: 60px 20px; }
+    .palmares h2 { color: white; text-align: center; font-size: 1.8em; margin-bottom: 10px; }
+    .palmares p.sub { color: #cce0ff; text-align: center; margin-bottom: 40px; }
+    .podium { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 900px; margin: 0 auto; }
+    .podium-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px 20px;
+      text-align: center;
+      width: 200px;
+      position: relative;
+    }
+    .podium-card.gold { border-top: 5px solid #FFD700; }
+    .podium-card.silver { border-top: 5px solid #C0C0C0; }
+    .podium-card.bronze { border-top: 5px solid #CD7F32; }
+    .podium-card .medal { font-size: 2.5em; margin-bottom: 10px; }
+    .podium-card .rang { font-size: 0.75em; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+    .podium-card h3 { color: #003087; font-size: 1em; margin: 8px 0 4px; }
+    .podium-card p { color: #f77f00; font-weight: bold; font-size: 0.9em; }
+    .podium-card .classe { color: #888; font-size: 0.8em; }
+
+    /* ESPACES */
+    .espaces { background: #f0f4ff; padding: 60px 20px; }
+    .espaces h2 { color: #003087; text-align: center; font-size: 1.8em; margin-bottom: 40px; }
+    .espace-cards { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; max-width: 1000px; margin: 0 auto; }
+    .espace-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px 25px;
+      text-align: center;
+      width: 180px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      transition: transform 0.2s;
+      cursor: pointer;
+      border-bottom: 3px solid #003087;
+    }
+    .espace-card:hover { transform: translateY(-5px); border-bottom-color: #f77f00; }
+    .espace-card .icon { font-size: 2.5em; margin-bottom: 12px; }
+    .espace-card h3 { color: #003087; font-size: 0.95em; }
+
+    /* CALENDRIER */
+    .calendrier { padding: 60px 20px; max-width: 1100px; margin: 0 auto; }
+    .events { display: flex; flex-direction: column; gap: 15px; }
+    .event {
+      background: white;
+      border-radius: 10px;
+      padding: 20px 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .event-date {
+      background: #003087;
+      color: white;
+      border-radius: 10px;
+      padding: 10px 15px;
+      text-align: center;
+      min-width: 60px;
+    }
+    .event-date .day { font-size: 1.5em; font-weight: bold; }
+    .event-date .month { font-size: 0.75em; text-transform: uppercase; }
+    .event h3 { color: #003087; margin-bottom: 4px; }
+    .event p { color: #888; font-size: 0.9em; }
+    .event .tag {
+      margin-left: auto;
+      background: #f0f4ff;
+      color: #003087;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8em;
+      font-weight: bold;
+    }
+
+    /* CONTACT */
+    .contact { background: #003087; padding: 60px 20px; text-align: center; }
+    .contact h2 { color: white; font-size: 1.8em; margin-bottom: 10px; }
+    .contact p { color: #cce0ff; margin-bottom: 35px; }
+    .contact-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .contact-item {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 20px 30px;
+      border-radius: 12px;
+      color: white;
+    }
+    .contact-item .icon { font-size: 1.8em; margin-bottom: 8px; }
+    .contact-item p { color: white; font-weight: bold; margin: 0; }
+    .contact-item span { color: #cce0ff; font-size: 0.85em; font-weight: normal; }
+
+    footer {
+      background: #001040;
+      color: #888;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.85em;
+    }
+    footer span { color: #f77f00; }
+
+    /* LOGO SVG */
+    .lm1-logo {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo-nav">
+    <img src="logo.png" style="width:55px;height:55px;border-radius:50%;">
+    <div class="logo-text">
+        <h2>LYCÉE MIXTE 1</h2>
+        <p>Yamoussoukro — Côte d'Ivoire</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Accueil</a>
+      <a href="#">Administration</a>
+      <a href="#">Élèves</a>
+      <a href="#">Enseignants</a>
+      <a href="#">Parents</a>
+      <a href="#">Palmarès</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+    <div class="hero">
+    <img src="logo.png" class="hero-logo" style="border-radius:50%;display:block;margin:0 auto 20px;">
+    <div class="badge">🇨🇮 EXCELLENCE — DISCIPLINE — TRAVAIL</div>
+    <h1>Lycée <span>Mixte 1</span> de Yamoussoukro</h1>
+    <p>Un établissement d'excellence au cœur de la capitale politique de la Côte d'Ivoire</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">🎒 Espace Élèves</a>
+      <a href="#" class="btn-secondary">📞 Nous contacter</a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><h3>2000+</h3><p>Élèves</p></div>
+    <div class="stat"><h3>100+</h3><p>Enseignants</p></div>
+    <div class="stat"><h3>50+</h3><p>Ans d'existence</p></div>
+    <div class="stat"><h3>95%</h3><p>Taux de réussite</p></div>
+  </div>
+
+  <!-- ACTUALITES -->
+  <div class="section">
+    <h2 class="section-title">📢 Actualités</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="date">Mai 2026</span>
+        <h3>Résultats du 2ème trimestre</h3>
+        <p>Les résultats sont disponibles. Connectez-vous à votre espace élève pour consulter vos notes et bulletins.</p>
+      </div>
+      <div class="card">
+        <span class="date">Avril 2026</span>
+        <h3>Examens blancs du Baccalauréat</h3>
+        <p>Les examens blancs se tiendront du 15 au 20 mai 2026. Tous les terminales sont concernés.</p>
+      </div>
+      <div class="card">
+        <span class="date">Mars 2026</span>
+        <h3>Journée Culturelle 2026</h3>
+        <p>Grande journée culturelle organisée par le bureau des élèves. Danses, théâtre et expositions au programme.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PALMARES -->
+  <div class="palmares">
+    <h2>🏆 Palmarès — Premiers de Classe</h2>
+    <p class="sub">Félicitations à nos meilleurs élèves du 2ème trimestre 2025-2026</p>
+    <div class="podium">
+      <div class="podium-card silver">
+        <div class="medal">🥈</div>
+        <div class="rang">2ème place</div>
+        <h3>Élève Exemple B</h3>
+        <p>Moyenne : 17,5/20</p>
+        <div class="classe">Terminale D</div>
+      </div>
+      <div class="podium-card gold">
+        <div class="medal">🥇</div>
+        <div class="rang">1ère place</div>
+        <h3>Élève Exemple A</h3>
+        <p>Moyenne : 18,2/20</p>
+        <div class="classe">Terminale C</div>
+      </div>
+      <div class="podium-card bronze">
+        <div class="medal">🥉</div>
+        <div class="rang">3ème place</div>
+        <h3>Élève Exemple C</h3>
+        <p>Moyenne : 16,8/20</p>
+        <div class="classe">Terminale A</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESPACES -->
+  <div class="espaces">
+    <h2>Nos Espaces</h2>
+    <div class="espace-cards">
+      <div class="espace-card"><div class="icon">👨‍💼</div><h3>Administration</h3></div>
+      <div class="espace-card"><div class="icon">🎒</div><h3>Espace Élèves</h3></div>
+      <div class="espace-card"><div class="icon">👨‍🏫</div><h3>Enseignants</h3></div>
+      <div class="espace-card"><div class="icon">👨‍👩‍👧</div><h3>Parents</h3></div>
+      <div class="espace-card"><div class="icon">📚</div><h3>Bibliothèque</h3></div>
+      <div class="espace-card"><div class="icon">🏃</div><h3>Sport & Culture</h3></div>
+    </div>
+  </div>
+
+  <!-- CALENDRIER -->
+  <div class="calendrier">
+    <h2 class="section-title">📅 Calendrier Scolaire</h2>
+    <div class="events">
+      <div class="event">
+        <div class="event-date"><div class="day">20</div><div class="month">Mai</div></div>
+        <div><h3>Examens blancs — Baccalauréat</h3><p>Toutes les classes de Terminale</p></div>
+        <span class="tag">Examen</span>
+      </div>
+      <div class="event">
+        <div class="event-date"><div class="day">10</div><div class="month">Juin</div></div>
+        <div><h3>Conseil de classe — 2ème trimestre</h3><p>Délibération et remise des bulletins</p></div>
+        <span class="tag">Conseil</span>
+      </div>
+      <div class="event">
+        <div class="event-date"><div class="day">25</div><div class="month">Juin</div></div>
+        <div><h3>Baccalauréat 2026</h3><p>Début des épreuves officielles</p></div>
+        <span class="tag">BAC</span>
+      </div>
+      <div class="event">
+        <div class="event-date"><div class="day">15</div><div class="month">Juil</div></div>
+        <div><h3>Clôture de l'année scolaire</h3><p>Cérémonie de remise des prix et palmarès</p></div>
+        <span class="tag">Cérémonie</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact">
+    <h2>Nous Contacter</h2>
+    <p>Lycée Mixte 1 de Yamoussoukro — Côte d'Ivoire</p>
+    <div class="contact-info">
+      <div class="contact-item"><div class="icon">📍</div><p>Yamoussoukro<span><br>Côte d'Ivoire</span></p></div>
+      <div class="contact-item"><div class="icon">📞</div><p>+225 XX XX XX XX<span><br>Lun–Ven 7h–17h</span></p></div>
+      <div class="contact-item"><div class="icon">📧</div><p>lyceemixte1yam@gmail.com<span><br>Réponse sous 48h</span></p></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <span>Lycée Mixte 1 de Yamoussoukro</span> — Tous droits réservés | Conçu avec ❤️ par Kodjo Joseph</p>
+  </footer>
+
+</body>
+</html>
